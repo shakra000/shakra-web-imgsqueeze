@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make your photos smaller · Shakra</title>
+<meta name="description" content="Drop a photo and get a smaller copy that still looks the same, ready to upload to a form or send on WhatsApp. Nothing is uploaded, the work happens in your browser.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23070a10'/%3E%3Cpath d='M11 8h11l-4 8 4 8H11l4-8z' fill='%23ff2f4d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+
+<header class="top">
+  <a class="brand" href="https://shakrama.blogspot.com/" title="Shakra, free coding and cyber security lessons">
+    <img class="brand-logo" src="logo.png" alt="Shakra logo" width="52" height="52">
+    <span class="brand-text">
+      <span class="mark">SHAKRA<span class="slash">/</span></span>
+      <span class="tag">Free coding &amp; cyber security lessons · تعلّم البرمجة والأمن السيبراني مجاناً</span>
+    </span>
+  </a>
+  <nav class="links" aria-label="Shakra links">
+    <a href="https://shakrama.blogspot.com/">Blog</a>
+    <a href="https://github.com/shakra000">GitHub</a>
+    <a href="https://www.youtube.com/@Shakra_2200">YouTube</a>
+  </nav>
+</header>
+
+<main>
+  <p class="print-title">Shakra · Make your photos smaller · github.com/shakra000/shakra-web-imgsqueeze</p>
+  <h1>Make your photos smaller</h1>
+  <p class="lede">A photo straight from a phone is often too big for a form, an email or a job application. Drop it here and you get a copy that still looks the same and fits the size you need. Your photo is not uploaded anywhere: the work happens inside this tab.</p>
+  <p class="lede ar" lang="ar" dir="rtl">الصورة من الموبايل غالباً كبيرة كتير على الفورم أو الإيميل أو طلب الوظيفة. نزّلها هون وبتاخد نسخة بتضل تبيّن متل ما هي وبتحقق الحجم اللي بدك ياه. صورتك ما بتنرفع على أي سيرفر: الشغل كله بيصير جوّا هالصفحة.</p>
+
+  <div class="layout">
+    <section class="card input-col" aria-label="Choose your photos">
+      <h2>1. Choose your photos</h2>
+      <label class="drop" id="drop" for="files">
+        <input id="files" type="file" accept="image/*" multiple>
+        <span class="drop-icon" aria-hidden="true">＋</span>
+        <span class="drop-main">Drop your photos here, or tap to choose them</span>
+        <span class="drop-sub">JPG, PNG or WebP · up to 10 at a time · nothing leaves this page</span>
+        <span class="ar-inline" lang="ar" dir="rtl">افلت الصور هون أو اضغط لتختارها من الموبايل أو الكمبيوتر</span>
+      </label>
+
+      <div class="fields stacked">
+        <label class="field">
+          <span class="fl">How small? <b class="ar-inline" lang="ar" dir="rtl">كم بدك حجمها</b></span>
+          <select id="target">
+            <option value="102400">Under 100 KB — for forms that are strict</option>
+            <option value="204800" selected>Under 200 KB — fits almost every form</option>
+            <option value="512000">Under 500 KB — good for email</option>
+            <option value="1048576">Under 1 MB — still looks sharp on a big screen</option>
+            <option value="0">No size limit, just shrink the width</option>
+          </select>
+          <small>If the photo is already smaller than this, it is left as it is.</small>
+        </label>
+
+        <label class="field">
+          <span class="fl">Biggest width <b class="ar-inline" lang="ar" dir="rtl">أكبر عرض</b></span>
+          <select id="maxwidth">
+            <option value="0">Keep the original width</option>
+            <option value="2048">2048 pixels — sharp on a laptop</option>
+            <option value="1600" selected>1600 pixels — enough for any form</option>
+            <option value="1200">1200 pixels — small and light</option>
+            <option value="800">800 pixels — for a profile picture</option>
+          </select>
+          <small>Smaller width means a much smaller file. The shape never changes.</small>
+        </label>
+      </div>
+
+      <div class="toolbar">
+        <button type="button" class="primary" id="sample">No photo handy? Try a sample</button>
+        <button type="button" class="ghost" id="clear">Clear the list</button>
+      </div>
+      <p id="status" class="status" role="status"></p>
+    </section>
+
+    <section class="card result-col" aria-label="Your smaller photos">
+      <div class="result-head">
+        <h2>2. Your smaller photos</h2>
+        <p id="summary" class="summary">Nothing yet. Choose a photo and it shows up here, ready to save.</p>
+      </div>
+      <div id="items" class="items"></div>
+    </section>
+  </div>
+
+  <section class="card limits">
+    <h2>What this does not do</h2>
+    <ul>
+      <li>It <strong>re-encodes the picture</strong>, so a very small target does soften the details. If a form asks for a sharp photo of a document, pick a bigger target or a bigger width.</li>
+      <li>Every photo comes back as a <strong>JPG</strong>. A PNG with a see-through background gets a <strong>white background</strong>, because JPG cannot hold transparency.</li>
+      <li>The photo's <strong>extra information is removed</strong>: where it was taken, which phone took it, the date. That is usually good for privacy, but it means the date is gone too.</li>
+      <li>It cannot open <strong>HEIC</strong> (the format some iPhones save in) because the browser cannot read it. Set the iPhone camera to "Most Compatible", or share the photo to Files as JPG first.</li>
+      <li>It does not crop, rotate by hand, or change the shape of the picture. It only makes the file smaller.</li>
+      <li>Nothing is uploaded and there are no cookies: the only network call on the page is the visit counter in the footer.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p>Built by <a href="https://shakrama.blogspot.com/">Shakra</a> · MIT licence · No cookies, no personal data. Visits: <span id="visits">&mdash;</span>.
+     <span class="foot-links"><a href="https://shakrama.blogspot.com/">Blog</a> · <a href="https://github.com/shakra000">GitHub</a> · <a href="https://www.youtube.com/@Shakra_2200">YouTube</a></span></p>
+</footer>
+
+<script src="squeeze.js"></script>
+<script src="app.js"></script>
+<script>
+(function () {
+  var el = document.getElementById("visits");
+  if (!el || !window.fetch) return;
+  fetch("https://abacus.jasoncameron.dev/hit/shakra-tools/shakra-web-imgsqueeze", { cache: "no-store" })
+    .then(function (r) { return r.json(); })
+    .then(function (data) { if (data && typeof data.value === "number") el.textContent = data.value; })
+    .catch(function () {});
+})();
+</script>
+</body>
+</html>
